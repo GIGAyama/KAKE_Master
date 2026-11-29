@@ -299,7 +299,10 @@ body.playing .app-header { display: none; }
   background: var(--slate-100); border: 2.5px solid var(--slate-200); color: var(--ink-sub);
   transition: all .12s;
 }
-.seg-btn small { font-weight: 700; font-size: 10px; opacity: .75; }
+/* 補足の小さい字は、大きさと太さで控えめにする。opacity で薄くしない。
+   薄くすると色の約束（文字は淡い地でも 4.5:1）が崩れ、えらんだボタンの
+   オレンジの字が白地で 3.2:1 まで落ちていた。 */
+.seg-btn small { font-weight: 700; font-size: 10px; }
 .seg-btn .icon { width: 15px; height: 15px; }
 .seg-btn.on { background: #fff; border-color: var(--amber-700); color: var(--amber-700); box-shadow: 0 3px 8px rgba(120,53,15,.15); }
 .seg-btn:active { transform: scale(.95); }
@@ -669,13 +672,16 @@ body.playing .app-header { display: none; }
   background: var(--amber-50); border: 2px solid var(--amber-200); border-radius: 16px;
   padding: 12px 6px; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center;
 }
-.badge.locked { background: var(--slate-100); border-color: var(--slate-200); opacity: .55; }
+/* まだのバッジは「灰色の地と、うすいアイコン」で見せる。バッジごと opacity で薄くすると
+   名前の字まで薄くなり、2.8:1 しかなかった（何をすればもらえるのかが読めない）。 */
+.badge.locked { background: var(--slate-100); border-color: var(--slate-200); }
 .badge-icon {
   width: 42px; height: 42px; border-radius: 13px;
   background: #fff; color: var(--amber-800); border: 1.5px solid var(--amber-200);
   display: grid; place-items: center;
 }
-.badge.locked .badge-icon { color: var(--slate-500); border-color: var(--slate-200); }
+.badge.locked .badge-icon { color: var(--slate-500); border-color: var(--slate-200); opacity: .55; }
+.badge.locked .badge-name { color: var(--ink-sub); }
 .badge-icon .icon { width: 23px; height: 23px; }
 .badge-name { font-size: 10.5px; font-weight: 900; color: var(--slate-700); }
 

@@ -63,7 +63,8 @@ cx.fillStyle = 'rgba(255,255,255,.25)'; cx.fillRect(0,0,1,1);
 ありえない値が出る。下地の候補に**最終的な白**が混じるため。
 
 外側から内側へ、各要素の取りうる色（`backgroundColor` ＋ グラデーションの各ストップ）を
-順に重ね、**いちばん不利な組み合わせ**を採る。実装は `tools/measure-ui.mjs` の `effectiveBg()`。
+順に重ね、**いちばん不利な組み合わせ**を採る。実装はいま、艦隊共通の
+`.claude/skills/giga-measure/scripts/inpage.mjs`（`scanPage`）にある。`tools/measure-ui.mjs` はそれを呼ぶだけ。
 
 ## 3.「勝手にリロードしていないか」を `framenavigated` で数えてはいけない
 
