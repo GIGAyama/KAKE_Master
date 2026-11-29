@@ -331,7 +331,10 @@ body.playing .app-header { display: none; }
 }
 .btn-start .icon { width: 20px; height: 20px; vertical-align: -0.2em; }
 .btn-start:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--amber-900), 0 3px 8px rgba(120,53,15,.3); }
-.start-count { display: block; font-size: 12px; font-weight: 700; opacity: .9; margin-top: 2px; }
+/* 枚数の文字は薄くしない。opacity .9 を掛けていたあいだ、ボタンのグラデーションの明るい端
+   （amber-700）の上で白が比 4.38 になり、12px の文字に要る 4.5 に届いていなかった。
+   白のままなら、いちばん明るい端でも 5.02 ある */
+.start-count { display: block; font-size: 12px; font-weight: 700; margin-top: 2px; }
 
 .btn-danger { width: 100%; padding: 12px; border-radius: 14px; font-weight: 700; font-size: 13px; color: var(--rose-600); background: #fff; border: 2px solid #fecdd3; margin-top: 4px; }
 
